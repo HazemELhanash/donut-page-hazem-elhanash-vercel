@@ -1,0 +1,219 @@
+/* app/globals.css */
+
+/* ── Reset ──────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%; /* 16px base */
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  min-height: 100dvh;
+  transition: background-color 0.7s ease, color 0.7s ease;
+}
+
+/* ── Font variables ─────────────────────────────────────── */
+:root {
+  --font-inter: "Inter", sans-serif;
+  --font-manrope: "Manrope", sans-serif;
+  --font-baloo: "Baloo Bhaijaan 2", cursive;
+}
+
+/* ── Design tokens ──────────────────────────────────────── */
+:root {
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 3rem;
+  --spacing-xl: 5rem;
+
+  --border-radius-sm: 8px;
+  --border-radius-md: 16px;
+  --border-radius-pill: 9999px;
+
+  --transition-fast: 0.25s ease;
+  --transition-normal: 0.6s ease;
+  --transition-slow: 1s ease;
+}
+
+/* ── Themes ─────────────────────────────────────────────── */
+:root {
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --accent-color: #f8506d;
+  --secondary-color: #ffb6c1;
+  --button-bg: var(--accent-color);
+  --button-text: #ffffff;
+  --button-hover: #e03e58;
+}
+
+.theme-strawberry {
+  --bg-color: #FDDBE4;
+  --text-color: #000000;
+  --accent-color: #F8506D;
+  --secondary-color: #FFB6C1;
+  --button-bg: #F8506D;
+  --button-hover: #E03E58;
+}
+
+.theme-blueberry {
+  --bg-color: #DEF7FF;
+  --text-color: #000000;
+  --accent-color: #44AABB;
+  --secondary-color: #81D4FA;
+  --button-bg: #44AABB;
+  --button-hover: #3A9AA6;
+}
+
+.theme-chocolate {
+  --bg-color: #FFF2E3;
+  --text-color: #000000;
+  --accent-color: #974F2D;
+  --secondary-color: #A1887F;
+  --button-bg: #974F2D;
+  --button-hover: #7A3F22;
+}
+
+/* ── Buttons & Links ────────────────────────────────────── */
+button,
+a[role="button"],
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--border-radius-pill);
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  font-family: var(--font-manrope);
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  text-decoration: none;
+}
+
+button:hover,
+a[role="button"]:hover,
+.button:hover {
+  background-color: var(--button-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+button:active {
+  transform: translateY(-1px);
+}
+
+/* Secondary button (View Menu) */
+.button-secondary {
+  background-color: transparent;
+  border: 2px solid var(--secondary-color);
+  color: var(--accent-color);
+}
+
+.button-secondary:hover {
+  background-color: var(--secondary-color);
+  color: #ffffff;
+}
+
+/* General links */
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--button-hover);
+}
+
+/* ── Animations ─────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(5deg); }
+}
+
+.fade-out { opacity: 0; }
+.fade-in  { opacity: 1; }
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 992px) {
+  .hero-row {
+    flex-direction: column !important;
+    padding: 0 2rem !important;
+    gap: 4rem !important;
+  }
+
+  .hero-row > div:first-child {
+    text-align: center !important;
+    width: 100% !important;
+  }
+
+  .hero-row > div:first-child p {
+    max-width: 90% !important;
+  }
+
+  .hero-row > div:last-child {
+    height: 450px !important;
+    width: 100% !important;
+    animation: scaleIn 1.2s ease-out;
+  }
+}
+
+@media (max-width: 768px) {
+  main {
+    padding-top: 200px !important; /* good distance from navbar */
+    padding-bottom: 5rem !important;
+  }
+
+  .hero-row {
+    padding: 0 1.5rem !important;
+    gap: 3.5rem !important;
+  }
+
+  .hero-row > div:first-child h1 {
+    font-size: clamp(3.5rem, 12vw, 5rem) !important;
+  }
+
+  .hero-row > div:first-child p {
+    font-size: 1.15rem !important;
+  }
+
+  .hero-row > div:first-child > div:first-of-type { /* buttons */
+    flex-direction: row !important;
+    gap: 1.2rem !important;
+    justify-content: center !important;
+    flex-wrap: wrap;
+  }
+
+  .hero-row > div:first-child > div:last-of-type { /* small donuts */
+    gap: 1.5rem !important;
+    justify-content: center !important;
+  }
+
+  .hero-row > div:last-child {
+    height: 380px !important;
+  }
+}
+
+/* Hamburger visibility */
+@media (max-width: 768px) {
+  .desktop-nav { display: none !important; }
+  .hamburger   { display: block !important; }
+}
+
+@media (min-width: 769px) {
+  .hamburger { display: none !important; }
+}
